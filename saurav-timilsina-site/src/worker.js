@@ -26,10 +26,30 @@ async function handleContact(request, env) {
   if (request.headers.get('Origin') !== url.origin) return reply(403, { error: 'forbidden' });
   const site = request.headers.get('Sec-Fetch-Site');
   if (site && site !== 'same-origin') return reply(403, { error: 'forbidden' });
-  if (!(request.headers.get('Content-Type') || '').includes('application/json')) return reply(415, { error: 'unsupported' });
+  const contentType = (request.headers.get('Content-Type') || '').split(';', 1)[0].trim().toLowerCase();
+  if (contentType !== 'application/json') return reply(415, { error: 'unsupported' });
+  const declaredLength = Number(request.headers.get('Content-Length'));
+  if (Number.isFinite(declaredLength) && declaredLength > 100) return reply(413, { error: 'too large' });
 
-  const text = await request.text();
-  if (text.length > 100) return reply(413, { error: 'too large' });
+  // Read at most 100 bytes so oversized chunked requests cannot consume unbounded memory.
+  const reader = request.body && request.body.getReader();
+  if (!reader) return reply(400, { error: 'bad request' });
+  const chunks = [];
+  let size = 0;
+  while (true) {
+    const part = await reader.read();
+    if (part.done) break;
+    size += part.value.byteLength;
+    if (size > 100) {
+      await reader.cancel();
+      return reply(413, { error: 'too large' });
+    }
+    chunks.push(part.value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  const text = new TextDecoder().decode(bytes);
   let body;
   try { body = JSON.parse(text); } catch { return reply(400, { error: 'bad request' }); }
 

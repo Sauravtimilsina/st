@@ -30,7 +30,7 @@ function act(a){
     else if(a==='call')location.href='tel:'+v;
     else if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){toast('Email address copied')},function(){toast('Copy failed. Use the email button instead.')});
     else toast('Copy is not supported here. Use the email button instead.');
-  }).catch(function(){if(a==='mail')location.href='mailto:sauravtimilsina6@gmail.com?subject='+encodeURIComponent('Hello from your website');else toast('Call details are unavailable right now.')});
+  }).catch(function(){toast('Contact details are unavailable right now. Please try again later.')});
 }
 D.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(b){e.preventDefault();act(b.getAttribute('data-act'))}});
 
