@@ -1,0 +1,4 @@
+Contact: https://sauravtimilsina.com.np/#contact
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://sauravtimilsina.com.np/.well-known/security.txt

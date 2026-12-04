@@ -1,0 +1,5 @@
+# Copy this file to ".dev.vars" for local testing with "npm run dev".
+# ".dev.vars" is git-ignored. Never commit real values.
+# For the live site, set these as Secrets in the Cloudflare dashboard instead.
+CONTACT_EMAIL=you@example.com
+CONTACT_PHONE=+9779800000000

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saurav Timilsina | Network & Cyber Threat Intelligence</title>
+<meta name="description" content="Saurav Timilsina: networking and IT security graduate from Kathmandu, now studying MSc Cyber Threat Intelligence. Network support, cloud and security projects.">
+<meta name="author" content="Saurav Timilsina">
+<meta name="theme-color" content="#0d1120">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sauravtimilsina.com.np/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Saurav Timilsina | Network & Cyber Threat Intelligence">
+<meta property="og:description" content="Networking, security and threat intelligence, from Kathmandu.">
+<meta property="og:url" content="https://sauravtimilsina.com.np/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1120'/%3E%3Cpath d='M8 21l6-5-6-5M17 22h8' stroke='%237de3f4' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Saurav Timilsina","url":"https://sauravtimilsina.com.np/","jobTitle":"Network and Infrastructure Support","address":{"@type":"PostalAddress","addressLocality":"Kathmandu","addressCountry":"NP"},"alumniOf":"Islington College"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="bar" aria-hidden="true"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Saurav Timilsina, home">st<span>@</span>kathmandu</a>
+  <nav aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#labs">Labs</a>
+    <a href="#certs">Certs</a>
+    <a href="#writing">Writing</a>
+    <button class="icon" id="kbtn" type="button" aria-label="Open quick menu (Ctrl or Command + K)"><kbd>Ctrl K</kbd></button>
+    <button class="icon" id="theme" type="button" aria-label="Switch light or dark theme">&#9680;</button>
+    <button class="btn small" type="button" data-act="mail">Email me</button>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="status"><i></i> Open to network, security and SOC roles</p>
+    <h1>Saurav Timilsina</h1>
+    <p class="role" aria-live="off"><span id="role"></span><span class="caret"></span></p>
+    <p class="lead">I keep networks running and learn how attackers move through them. Based in Kathmandu, building toward a career in cyber threat intelligence.</p>
+    <div class="cta">
+      <a class="btn" href="#projects">See my work</a>
+      <button class="btn ghost" type="button" data-act="mail">Email me</button>
+      <button class="btn ghost" type="button" data-act="call">Call me</button>
+      <a class="btn ghost" id="cv" href="#" hidden download>Download CV</a>
+    </div>
+    <div class="social" id="heroSocial"></div>
+  </div>
+  <div class="term" role="img" aria-label="Terminal showing a traceroute through Saurav's career path">
+    <div class="term-bar"><b></b><b></b><b></b><span>traceroute career.saurav</span></div>
+    <pre id="trace" aria-hidden="true"></pre>
+  </div>
+</section>
+
+<section class="wrap" aria-label="At a glance"><div class="stats" id="stats"></div></section>
+
+<section id="news" class="wrap"><h2>Latest</h2><ul class="certs" id="newsList"></ul></section>
+<section id="about" class="wrap"><h2>About</h2><div id="aboutBox" class="about"></div></section>
+<section id="services" class="wrap"><h2>What I can help with</h2><div class="grid" id="svcList"></div></section>
+<section id="now" class="wrap"><h2>Right now</h2><dl class="facts" id="nowBox"></dl></section>
+<section id="experience" class="wrap"><h2>Experience</h2><ol class="timeline" id="expList"></ol></section>
+<section id="projects" class="wrap"><h2>Projects</h2><div class="grid" id="projList"></div></section>
+<section id="labs" class="wrap"><h2>Interactive labs</h2>
+  <p class="intro">Five hands-on labs I built to practise and show what I know. Each opens on its own page.</p>
+  <div class="grid" id="labGrid"></div>
+</section>
+<section id="skills" class="wrap"><h2>Skills</h2><div class="skills" id="skillList"></div></section>
+<section id="certs" class="wrap"><h2>Certifications</h2><div class="filters" id="certFilter"></div><ul class="certs" id="certList"></ul></section>
+<section id="roadmap" class="wrap"><h2>Where I'm heading</h2><ol class="timeline" id="roadList"></ol></section>
+<section id="writing" class="wrap"><h2>Writing and labs</h2><div class="grid" id="postList"></div></section>
+
+<section id="contact" class="wrap contact">
+  <h2>Contact</h2>
+  <p>I'm looking for roles in network operations, security operations and threat intelligence. Pick whichever way suits you.</p>
+  <p><button class="btn ghost small" type="button" data-act="copy">Copy my email address</button></p>
+  <div class="connect" id="connect"></div>
+</section>
+<noscript><p class="wrap">This site needs JavaScript to show its content.</p></noscript>
+</main>
+
+<footer><p>&copy; <span id="yr">2026</span> Saurav Timilsina</p></footer>
+
+<button id="up" class="up" type="button" aria-label="Back to top"></button>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="pal" class="pal" hidden role="dialog" aria-modal="true" aria-label="Quick menu">
+  <div class="pal-box">
+    <input id="pin" type="text" placeholder="Jump to a section or run an action" autocomplete="off" spellcheck="false" aria-label="Search quick menu">
+    <ul id="plist" role="listbox"></ul>
+  </div>
+</div>
+<script src="/data.js"></script>
+<script src="/script.js" defer></script>
+</body>
+</html>

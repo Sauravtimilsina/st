@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Lab | Saurav Timilsina</title>
+<meta name="description" content="Hashing, HMAC and AES-256-GCM in the browser with the Web Crypto API.">
+<meta name="theme-color" content="#0d1120">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sauravtimilsina.com.np/crypto-lab.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1120'/%3E%3Cpath d='M8 21l6-5-6-5M17 22h8' stroke='%237de3f4' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body data-page="crypto">
+<a class="skip" href="#main">Skip to content</a>
+<div id="bar" aria-hidden="true"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<header id="nav"></header>
+<main id="main" class="labwrap">
+  <p class="crumb"><a id="back" href="/labs.html">&larr; All labs</a></p>
+  <h1 class="lab-title">Crypto lab</h1>
+  <p class="lead">Try the building blocks behind secure file sharing: hashing, message authentication and authenticated encryption. Everything runs locally with your browser's Web Crypto API. Nothing you type leaves your device.</p>
+  <div class="wtabs" id="ctabs" role="group" aria-label="Tools"></div>
+  <section class="card flat work" id="cpanel"></section>
+  <section class="refs"><h2 class="sub">Notes</h2><p>SHA-2 hashes follow FIPS 180-4. HMAC is RFC 2104. AES-GCM is NIST SP 800-38D and uses a 96-bit random IV that must never repeat with the same key. Keys here come from your password with PBKDF2-HMAC-SHA-256 and 600,000 iterations, the figure OWASP recommends for that setup. This lab is for learning. For real data, use a reviewed library or tool.</p></section>
+</main>
+<footer><p>&copy; <span id="yr">2026</span> Saurav Timilsina</p></footer>
+<script src="/labs.js"></script>
+<script src="/crypto-lab.js"></script>
+</body>
+</html>
