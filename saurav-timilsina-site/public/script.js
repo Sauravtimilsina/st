@@ -15,22 +15,25 @@ function toggleTheme(){var n=root.getAttribute('data-theme')==='light'?'dark':'l
   try{localStorage.setItem('theme',n)}catch(e){}colors()}
 $('theme').addEventListener('click',toggleTheme);
 
-/* ---------- Private contact actions (details never sit in the HTML) ---------- */
+/* ---------- Contact actions; the email address is intentionally public ---------- */
 var toastT;
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2400)}
-/* Contact details live on the server (Cloudflare secrets), never in this code or repo. */
-var OK={email:/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/,phone:/^\+?[0-9]{7,15}$/};
+/* The email is a public contact address so mailto and copy work without an API lookup. */
+var CONTACT_EMAIL='sauravtimilsina6@gmail.com';
+var OK={phone:/^\+?[0-9]{7,15}$/};
 function getContact(kind){
   return fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify({t:kind})})
    .then(function(r){if(!r.ok)throw 0;return r.json()})
    .then(function(j){if(!j||typeof j.v!=='string'||!OK[kind].test(j.v))throw 0;return j.v})}
 function act(a){
-  getContact(a==='call'?'phone':'email').then(function(v){
-    if(a==='mail')location.href='mailto:'+v+'?subject='+encodeURIComponent('Hello from your website');
-    else if(a==='call')location.href='tel:'+v;
-    else if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){toast('Email address copied')},function(){toast('Copy failed. Use the email button instead.')});
+  if(a==='mail'){location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Hello from your website');return}
+  if(a==='copy'){
+    if(navigator.clipboard)navigator.clipboard.writeText(CONTACT_EMAIL).then(function(){toast('Email address copied')},function(){toast('Copy failed. Use the email button instead.')});
     else toast('Copy is not supported here. Use the email button instead.');
-  }).catch(function(){toast('Contact details are unavailable right now. Please try again later.')});
+    return;
+  }
+  getContact('phone').then(function(v){location.href='tel:'+v})
+   .catch(function(){toast('Contact details are unavailable right now. Please try again later.')});
 }
 D.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(b){e.preventDefault();act(b.getAttribute('data-act'))}});
 

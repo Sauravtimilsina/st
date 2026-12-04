@@ -1,8 +1,8 @@
 // Cloudflare Worker entry point.
 // Static files in /public are served directly by Cloudflare. This code only runs for /api/*.
-// POST /api/contact returns the email or phone number from encrypted secrets, so they are
-// never stored in the website code or in the GitHub repository.
-// Set CONTACT_EMAIL and CONTACT_PHONE as secrets (see README).
+// POST /api/contact returns the phone number from a Cloudflare secret.
+// The public contact email is in public/script.js so visitors can open their mail app.
+// Set CONTACT_PHONE as a secret (see README).
 
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -54,9 +54,7 @@ async function handleContact(request, env) {
   try { body = JSON.parse(text); } catch { return reply(400, { error: 'bad request' }); }
 
   // Allow-list: only these two values can ever be requested.
-  const value = body && body.t === 'email' ? env.CONTACT_EMAIL
-              : body && body.t === 'phone' ? env.CONTACT_PHONE
-              : null;
+  const value = body && body.t === 'phone' ? env.CONTACT_PHONE : null;
   if (!value) return reply(404, { error: 'not available' });
   return reply(200, { v: String(value).trim() });
 }

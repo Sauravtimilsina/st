@@ -40,7 +40,7 @@ README.md, .gitignore, .editorconfig, .vscode/
 
 ## Keeping personal details out of GitHub
 
-- Your email address and phone number are **not in any file**. They are encrypted secrets in Cloudflare.
+- Your phone number is stored as an encrypted Cloudflare secret. The contact email is public in `public/script.js` because visitors need it to open their mail app.
 - `.dev.vars` (local secrets) is git-ignored. Never commit it.
 - Do not add your original CV PDF to the repo: it contains your phone number and email.
   For the CV download button, use a copy without them.
@@ -52,20 +52,17 @@ Cloudflare > your Worker > **Settings** > **Variables and Secrets** > Add (type 
 
 | Name | Value |
 |---|---|
-| `CONTACT_EMAIL` | your email address |
 | `CONTACT_PHONE` | international format, for example `+97798XXXXXXXX` |
 
-Deploy again afterwards. Or from a terminal: `npx wrangler secret put CONTACT_EMAIL`
+Deploy again after setting `CONTACT_PHONE`.
 
-A visitor who clicks "Email me" must receive your address to open their mail app, so a determined person can still
-get it. This setup stops scrapers reading your page source or your GitHub repo. Add a Cloudflare rate-limiting rule for
-`/api/contact` (for example 5 requests per minute per IP) to slow bots.
+
+The email address is public because the mail app needs it in the To field. The phone number is returned by `/api/contact`; add a Cloudflare rate-limiting rule for that route (for example 5 requests per minute per IP) to slow automated lookups.
 
 ## Edit in VS Code
 
 1. File > Open Folder > the project folder. Install the recommended extensions (Live Server).
-2. Right-click `public/index.html` > **Open with Live Server**. (Email/Call buttons need the Worker, so they only work
-   on the live site or with `npm run dev`.)
+2. Right-click `public/index.html` > **Open with Live Server**. (Email opens the default mail app directly. Call needs the Worker, so it works on the live site or with `npm run dev`.)
 
 Almost everything you change is in `public/data.js`:
 
